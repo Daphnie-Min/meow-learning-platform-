@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee8fa">
+<title>Meow — Learn English, Gently</title>
+<style>
+:root {
+  --bg:#f8f5f0;
+  --paper:#fffefa;
+  --lav:#e9e0f7;
+  --purple:#8c75b8;
+  --deep:#66528d;
+  --ink:#51485e;
+  --muted:#938a9b;
+  --pink:#f3dce5;
+  --green:#dcebdd;
+  --line:#eee7ef;
+  --shadow:0 5px 20px #77658b12;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,sans-serif;
+  padding-bottom:85px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  padding:18px 19px 12px;display:flex;
+  justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:#f8f5f0ed;
+  backdrop-filter:blur(10px);z-index:5;
+}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-icon{font-size:29px}
+.brand-name{font-family:Georgia,serif;font-size:25px;color:var(--deep)}
+.top-actions{display:flex;gap:8px}
+.round{
+  width:38px;height:38px;border:1px solid var(--line);
+  border-radius:50%;background:var(--paper);color:var(--deep)
+}
+main{max-width:720px;margin:auto;padding:8px 17px 25px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  background:var(--lav);border-radius:25px;padding:23px;
+  min-height:190px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.hero h1{
+  font: bold 27px Georgia,serif;color:var(--deep);
+  line-height:1.2;margin:8px 0;
+}
+.hero p{font-size:13px;max-width:205px;line-height:1.6}
+.hero-cat{
+  font-size:78px;filter:drop-shadow(2px 5px 2px #6d548b22);
+  transform:rotate(-5deg);padding-right:3px
+}
+.eyebrow{
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--deep);font-weight:700
+}
+.section-title{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:23px 2px 12px
+}
+h2{font: bold 20px Georgia,serif;margin:0;color:var(--deep)}
+.small{font-size:12px;color:var(--muted)}
+.panel{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:19px;padding:16px;box-shadow:var(--shadow);
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.stat{background:var(--paper);padding:13px 8px;border-radius:15px;text-align:center}
+.stat strong{display:block;font: bold 22px Georgia;color:var(--deep)}
+.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:17px;padding:15px;text-align:left;
+  color:var(--ink);min-height:104px;box-shadow:var(--shadow)
+}
+.tile:active{transform:scale(.98)}
+.tile .emoji{font-size:26px;display:block;margin-bottom:8px}
+.tile strong{font-size:14px}
+.tile small{display:block;color:var(--muted);margin-top:4px}
+.pill{
+  display:inline-block;padding:5px 10px;border-radius:30px;
+  background:var(--lav);color:var(--deep);font-size:11px
+}
+.primary{
+  border:0;border-radius:13px;padding:12px 17px;
+  background:var(--purple);color:white;font-weight:650
+}
+.secondary{
+  border:1px solid var(--line);background:white;
+  border-radius:12px;padding:10px 13px;color:var(--deep)
+}
+input,select{
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:12px;background:white;color:var(--ink);
+  outline:none;margin:5px 0 10px
+}
+input:focus,select:focus{border-color:var(--purple)}
+.word{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 2px;border-bottom:1px solid var(--line);gap:10px
+}
+.word:last-child{border:0}
+.word-name{font-weight:700;color:var(--deep);font-size:16px}
+.word-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.heart{border:0;background:transparent;color:#ba829e;font-size:22px}
+.bottomnav{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-around;
+  background:#fffefaed;border-top:1px solid var(--line);
+  padding:9px 3px max(10px,env(safe-area-inset-bottom));
+  backdrop-filter:blur(12px);z-index:10
+}
+.navbtn{
+  border:0;background:transparent;color:var(--muted);
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;min-width:54px
+}
+.navbtn span{font-size:21px}
+.navbtn.active{color:var(--deep);font-weight:700}
+.progress{height:8px;border-radius:20px;background:#eee8f0;overflow:hidden}
+.progress div{height:100%;background:#9c85c4;border-radius:20px}
+.gamebox{text-align:center;padding:24px 14px}
+.gameword{font: bold 29px Georgia;color:var(--deep);margin:20px 0}
+.option{
+  width:100%;margin:5px 0;text-align:left;
+  padding:13px;border:1px solid var(--line);
+  border-radius:12px;background:white;color:var(--ink)
+}
+.option:hover{border-color:var(--purple)}
+.feedback{min-height:25px;margin:12px 0;font-size:13px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand">
+  <span class="brand-icon">🐈</span>
+  <span class="brand-name">meow.</span>
+ </div>
+ <div class="top-actions">
+  <button class="round" onclick="toggleTheme()" title="Change theme">☼</button>
+  <button class="round" onclick="showPage('profile')" title="Profile">♡</button>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">A little world of learning</div>
+   <h1>Learn English,<br>gently. ♡</h1>
+   <p>A cozy place to grow your English, one little step at a time.</p>
+   <button class="primary" onclick="showPage('vocabulary')">Start learning →</button>
+  </div>
+  <div class="hero-cat">🐈</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong id="xp">0</strong><span>Meow XP</span></div>
+  <div class="stat"><strong id="learned">0</strong><span>Words learned</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>Day streak</span></div>
+ </div>
+
+ <div class="section-title"><h2>Your learning space</h2><span class="small">Explore ♡</span></div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('vocabulary')"><span class="emoji">📚</span><strong>Vocabulary</strong><small>Discover new words</small></button>
+  <button class="tile" onclick="showPage('grammar')"><span class="emoji">✏️</span><strong>Grammar Studio</strong><small>Build your foundations</small></button>
+  <button class="tile" onclick="showPage('reading')"><span class="emoji">📖</span><strong>Reading & Listening</strong><small>Learn through stories</small></button>
+  <button class="tile" onclick="showPage('writing')"><span class="emoji">📝</span><strong>Writing & Speaking</strong><small>Express your ideas</small></button>
+  <button class="tile" onclick="showPage('games')"><span class="emoji">🎮</span><strong>Game Center</strong><small>Learn by playing</small></button>
+  <button class="tile" onclick="showPage('world')"><span class="emoji">🌷</span><strong>Meow World</strong><small>Your cozy little world</small></button>
+ </div>
+
+ <div class="section-title"><h2>Today's little goal</h2><span class="pill">Daily quest</span></div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between">
+   <strong>Learn 5 new words</strong><span id="dailyCount" class="small">0 / 5</span>
+  </div>
+  <div class="progress" style="margin:12px 0"><div id="dailyBar" style="width:0%"></div></div>
+  <span class="small">Small steps make a big difference.</span>
+ </div>
+</section>
+
+<!-- VOCABULARY -->
+<section class="page" id="vocabulary">
+ <div class="section-title"><h2>Vocabulary Master</h2><span class="pill">A1–C2</span></div>
+ <p class="small">Explore words, understand their meanings and save your favourites.</p>
+ <input id="search" placeholder="Search for a word..." oninput="renderWords()">
+ <select id="level" onchange="renderWords()">
+  <option value="All">All CEFR levels</option>
+  <option>A1</option><option>A2</option><option>B1</option>
+  <option>B2</option><option>C1</option><option>C2</option>
+ </select>
+ <div class="panel" id="wordList"></div>
+ <div class="section-title"><h2>Saved words</h2></div>
+ <div class="panel" id="favorites"></div>
+</section>
+
+<!-- GRAMMAR -->
+<section class="page" id="grammar">
+ <div class="section-title"><h2>Grammar Studio</h2></div>
+ <p class="small">A place to understand how English works.</p>
+ <div class="grid">
+  <div class="tile"><span class="emoji">⏳</span><strong>Verb Tenses</strong><small>Present, past and future</small></div>
+  <div class="tile"><span class="emoji">🔗</span><strong>Conditionals</strong><small>Zero to third conditional</small></div>
+  <div class="tile"><span class="emoji">🧩</span><strong>Sentence Structure</strong><small>Clauses and phrases</small></div>
+  <div class="tile"><span class="emoji">🪄</span><strong>Passive Voice</strong><small>Active and passive forms</small></div>
+  <div class="tile"><span class="emoji">💬</span><strong>Reported Speech</strong><small>Reporting what people say</small></div>
+  <div class="tile"><span class="emoji">📌</span><strong>Prepositions</strong><small>Time, place and movement</small></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <strong>Coming next</strong>
+  <p class="small">Structured lessons, examples, exercises and progress tracking will be added in the next development stage.</p>
+ </div>
+</section>
+
+<!-- READING -->
+<section class="page" id="reading">
+ <div class="section-title"><h2>Reading & Listening</h2></div>
+ <div class="panel">
+  <span class="pill">Reading sample · B1</span>
+  <h2 style="margin-top:14px">The beauty of small beginnings</h2>
+  <p style="line-height:1.8">Learning a language is not always about making huge progress. Sometimes, it is about reading one page, learning one expression or understanding one sentence that once seemed difficult.</p>
+  <p style="line-height:1.8">Little by little, these moments become meaningful steps towards confidence.</p>
+  <hr>
+  <strong>Comprehension question</strong>
+  <p class="small">What does the passage suggest about language learning?</p>
+  <button class="option" onclick="readingAnswer(0)">A. Progress must always be fast.</button>
+  <button class="option" onclick="readingAnswer(1)">B. Small steps can create meaningful progress.</button>
+  <button class="option" onclick="readingAnswer(0)">C. Reading is unnecessary.</button>
+  <div id="readingFeedback" class="feedback"></div>
+ </div>
+</section>
+
+<!-- WRITING -->
+<section class="page" id="writing">
+ <div class="section-title"><h2>Writing & Speaking</h2></div>
+ <div class="panel">
+  <span class="pill">Writing practice</span>
+  <h2 style="margin:12px 0">Express yourself</h2>
+  <p class="small">Today's prompt: Describe a skill you would like to develop and explain why.</p>
+  <textarea id="writingText" placeholder="Start writing in English..." style="width:100%;min-height:160px;padding:13px;border:1px solid var(--line);border-radius:13px;resize:vertical"></textarea>
+  <button class="primary" onclick="saveWriting()">Save my draft</button>
+  <p id="writingFeedback" class="small"></p>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <strong>Speaking practice</strong>
+  <p class="small">Read your writing aloud. Focus on clear pronunciation, rhythm and confidence.</p>
+  <button class="secondary" onclick="speakText()">🔊 Listen to a sample</button>
+ </div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+ <div class="section-title"><h2>Game Center</h2></div>
+ <div class="grid">
+  <button class="tile" onclick="startQuiz()"><span class="emoji">⚡</span><strong>Quick Quiz</strong><small>Test your knowledge</small></button>
+  <button class="tile" onclick="startMatch()"><span class="emoji">🧠</span><strong>Word Match</strong><small>Match words and meanings</small></button>
+  <button class="tile" onclick="startQuiz()"><span class="emoji">🔤</span><strong>Word Puzzle</strong><small>Vocabulary challenge</small></button>
+  <button class="tile" onclick="startQuiz()"><span class="emoji">📝</span><strong>Sentence Builder</strong><small>Practise your English</small></button>
+ </div>
+ <div class="panel gamebox" style="margin-top:15px">
+  <span class="pill">Mini challenge</span>
+  <div id="gameContent">
+   <div style="font-size:48px;margin:15px">🐾</div>
+   <h2>Ready to play?</h2>
+   <p class="small">Choose a game to begin your adventure.</p>
+  </div>
+ </div>
+</section>
+
+<!-- WORLD -->
+<section class="page" id="world">
+ <div class="hero" style="background:#e8eee2">
+  <div>
+   <div class="eyebrow">Your own little world</div>
+   <h1 style="color:#657d61">Welcome home!</h1>
+   <p>A peaceful place where every little achievement helps your world grow.</p>
+  </div>
+  <div class="hero-cat">🏡</div>
+ </div>
+ <div class="section-title"><h2>Meow Garden</h2><span class="pill">Level 1</span></div>
+ <div class="panel" style="text-align:center">
+  <div style="font-size:70px;padding:15px">🌳 🌷 🐈 🌼</div>
+  <h2>Your garden is growing</h2>
+  <p class="small">Earn XP by learning and playing to unlock more decorations.</p>
+  <div class="progress"><div id="worldBar" style="width:0%"></div></div>
+  <p class="small" id="worldXP">0 / 100 XP</p>
+ </div>
+ <div class="section-title"><h2>Your rewards</h2></div>
+ <div class="grid">
+  <div class="tile"><span class="emoji">🌱</span><strong>New learner</strong><small>Start your journey</small></div>
+  <div class="tile"><span class="emoji">⭐</span><strong>Little star</strong><small>Keep collecting XP</small></div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="section-title"><h2>My profile</h2></div>
+ <div class="panel" style="text-align:center">
+  <div style="font-size:65px">🐱</div>
+  <h2>Meow Learner</h2>
+  <p class="small">Every day is a new beginning.</p>
+  <hr>
+  <p>XP: <strong id="profileXP">0</strong></p>
+  <p>Learned words: <strong id="profileWords">0</strong></p>
+  <p>Favourite words: <strong id="profileFav">0</strong></p>
+  <button class="secondary" onclick="resetProgress()">Reset local progress</button>
+ </div>
+</section>
+
+<footer>Made with care ♡ · Meow Learning World</footer>
+</main>
+
+<nav class="bottomnav">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button class="navbtn" data-page="vocabulary" onclick="showPage('vocabulary')"><span>📚</span>Words</button>
+ <button class="navbtn" data-page="games" onclick="showPage('games')"><span>🎮</span>Games</button>
+ <button class="navbtn" data-page="world" onclick="showPage('world')"><span>🌷</span>World</button>
+ <button class="navbtn" data-page="profile" onclick="showPage('profile')"><span>♡</span>Profile</button>
+</nav>
+
+<script>
+const words=[
+{w:"achieve",l:"B1",ipa:"/əˈtʃiːv/",pos:"verb",vi:"đạt được",def:"to succeed in doing something",ex:"She worked hard to achieve her goal."},
+{w:"adapt",l:"B2",ipa:"/əˈdæpt/",pos:"verb",vi:"thích nghi; điều chỉnh",def:"to change to suit a new situation",ex:"Children adapt quickly to new environments."},
+{w:"affect",l:"B1",ipa:"/əˈfekt/",pos:"verb",vi:"ảnh hưởng đến",def:"to have an influence on something",ex:"Sleep can affect your concentration."},
+{w:"approach",l:"B2",ipa:"/əˈprəʊtʃ/",pos:"noun/verb",vi:"cách tiếp cận; tiếp cận",def:"a way of dealing with something",ex:"We need a different approach."},
+{w:"benefit",l:"A2",ipa:"/ˈbenɪfɪt/",pos:"noun/verb",vi:"lợi ích; có lợi",def:"an advantage or positive effect",ex:"Reading has many benefits."},
+{w:"challenge",l:"A2",ipa:"/ˈtʃælɪndʒ/",pos:"noun/verb",vi:"thử thách",def:"something difficult that tests your ability",ex:"Learning a language is a challenge."},
+{w:"communicate",l:"B1",ipa:"/kəˈmjuːnɪkeɪt/",pos:"verb",vi:"giao tiếp",def:"to share information or ideas",ex:"We communicate in English."},
+{w:"consider",l:"B1",ipa:"/kənˈsɪdə/",pos:"verb",vi:"cân nhắc; xem xét",def:"to think carefully about something",ex:"Please consider my suggestion."},
+{w:"contribute",l:"B2",ipa:"/kənˈtrɪbjuːt/",pos:"verb",vi:"đóng góp",def:"to give something to help achieve a result",ex:"Everyone can contribute to the project."},
+{w:"develop",l:"A2",ipa:"/dɪˈveləp/",pos:"verb",vi:"phát triển",def:"to grow or improve over time",ex:"She wants to develop her skills."},
+{w:"environment",l:"B1",ipa:"/ɪnˈvaɪrənmənt/",pos:"noun",vi:"môi trường",def:"the natural world or surroundings",ex:"We should protect the environment."},
+{w:"evidence",l:"B1",ipa:"/ˈevɪdəns/",pos:"noun",vi:"bằng chứng",def:"facts or information showing that something is true",ex:"There is evidence to support this idea."}
+];
+
+let state={xp:0,learned:0,streak:0,favs:[],daily:0};
+try{
+ const saved=JSON.parse(localStorage.getItem("meowProgress")||"{}");
+ state={...state,...saved};
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem("meowProgress",JSON.stringify(state))}catch(e){}
+ updateStats();
+}
+function updateStats(){
+ ["xp","profileXP","worldXP"].forEach(id=>{
+  let el=document.getElementById(id);
+  if(el && id!=="worldXP")el.textContent=state.xp;
+ });
+ document.getElementById("learned").textContent=state.learned;
+ document.getElementById("streak").textContent=state.streak;
+ document.getElementById("profileWords").textContent=state.learned;
+ document.getElementById("profileFav").textContent=state.favs.length;
+ document.getElementById("dailyCount").textContent=state.daily+" / 5";
+ document.getElementById("dailyBar").style.width=Math.min(100,state.daily*20)+"%";
+ document.getElementById("worldBar").style.width=Math.min(100,state.xp)+"%";
+ document.getElementById("worldXP").textContent=state.xp+" / 100 XP";
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="vocabulary"){renderWords();renderFavorites()}
+ window.scrollTo(0,0);
+}
+function renderWords(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const level=document.getElementById("level").value;
+ const list=words.filter(x=>(x.w.includes(q)||x.vi.includes(q))&&(level==="All"||x.l===level));
+ document.getElementById("wordList").innerHTML=list.map(x=>`
+ <div class="word">
+  <div onclick="detail('${x.w}')" style="flex:1;cursor:pointer">
+   <div class="word-name">${x.w} <span class="pill">${x.l}</span></div>
+   <div class="word-meta">${x.ipa} · ${x.pos} · ${x.vi}</div>
+  </div>
+  <button class="heart" onclick="favorite('${x.w}')">${state.favs.includes(x.w)?"♥":"♡"}</button>
+ </div>`).join("")||"<p class='small'>No words found.</p>";
+}
+function detail(w){
+ const x=words.find(a=>a.w===w);
+ alert(x.w+" · "+x.l+"\n"+x.ipa+"\n"+x.vi+"\n\n"+x.def+"\n\nExample: "+x.ex);
+ if(!state.favs.includes(w)){
+  state.learned++;state.xp+=5;state.daily=Math.min(5,state.daily+1);save();
+ }
+}
+function favorite(w){
+ state.favs=state.favs.includes(w)?state.favs.filter(x=>x!==w):[...state.favs,w];
+ save();renderWords();renderFavorites();
+}
+function renderFavorites(){
+ document.getElementById("favorites").innerHTML=state.favs.map(w=>`<div class="word"><strong>${w}</strong><button class="heart" onclick="favorite('${w}')">♥</button></div>`).join("")||"<span class='small'>Your favourite words will appear here.</span>";
+}
+let quizIndex=0,quizScore=0;
+const quiz=[
+ {q:"What does 'achieve' mean?",a:["Đạt được","Quên đi","Từ chối"],c:0},
+ {q:"Which word means 'thích nghi'?",a:["Affect","Adapt","Evidence"],c:1},
+ {q:"What is the noun form in 'many benefits'?",a:["benefit","beneficial","benefited"],c:0},
+ {q:"'Environment' means:",a:["Bằng chứng","Môi trường","Thử thách"],c:1}
+];
+function startQuiz(){
+ quizIndex=0;quizScore=0;showPage("games");nextQuiz();
+}
+function nextQuiz(){
+ const el=document.getElementById("gameContent");
+ if(quizIndex>=quiz.length){
+  el.innerHTML=`<div style="font-size:45px">🎉</div><h2>Well done!</h2><p>You scored ${quizScore}/${quiz.length}</p><button class="prima
